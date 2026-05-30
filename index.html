@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Hanken+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#e3bfb2",
+                        "on-tertiary-container": "#a17d72",
+                        "surface-container-high": "#e9e8e6",
+                        "secondary-fixed": "#ffdcbd",
+                        "on-tertiary-fixed-variant": "#5d4037",
+                        "primary": "#090100",
+                        "surface-tint": "#74584e",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1c1b",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#eebd8e",
+                        "tertiary-container": "#2e1710",
+                        "surface-bright": "#faf9f7",
+                        "secondary": "#7c5730",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-surface-variant": "#504440",
+                        "on-surface": "#1a1c1b",
+                        "on-secondary": "#ffffff",
+                        "outline": "#827470",
+                        "tertiary": "#0b0100",
+                        "inverse-surface": "#2f3130",
+                        "surface-container": "#efeeec",
+                        "on-secondary-fixed-variant": "#61401b",
+                        "inverse-on-surface": "#f1f1ef",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2c160e",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f4f3f1",
+                        "primary-fixed": "#ffdbce",
+                        "primary-container": "#2c1810",
+                        "outline-variant": "#d3c3be",
+                        "surface-variant": "#e3e2e0",
+                        "background": "#faf9f7",
+                        "tertiary-fixed-dim": "#e7bdb1",
+                        "on-primary-container": "#9e7e73",
+                        "surface": "#faf9f7",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#2a170f",
+                        "inverse-primary": "#e3bfb2",
+                        "secondary-container": "#fdcb9b",
+                        "on-secondary-fixed": "#2c1600",
+                        "surface-dim": "#dadad8",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-secondary-container": "#79542d",
+                        "on-primary-fixed-variant": "#5a4137"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display": ["Source Serif 4"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-sm": ["Source Serif 4"],
+                        "headline-lg-mobile": ["Source Serif 4"],
+                        "headline-md": ["Source Serif 4"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Source Serif 4"]
+                    },
+                    "fontSize": {
+                        "display": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .dot-leader {
+            border-bottom: 1px dotted rgba(130, 116, 112, 0.3);
+            flex-grow: 1;
+            margin: 0 8px;
+            height: 14px;
+        }
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-primary">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 border-b border-outline/10 bg-surface dark:bg-surface">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-surface tracking-tight cursor-pointer active:opacity-70" href="#home">
+                JokowiCoffe
+            </a>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary p-2" id="menu-toggle">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-body-md text-body-md text-primary dark:text-on-surface font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200" href="#home">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#about">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#menu">Menu</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#locations">Locations</a>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-bold text-body-md active:scale-95 transition-transform">
+                    Order Now
+                </button>
+</nav>
+</div>
+</header>
+<!-- Mobile Navigation Overlay -->
+<div class="fixed inset-0 bg-surface z-[60] flex flex-col translate-x-full md:hidden" id="mobile-menu">
+<div class="flex justify-between items-center h-20 px-margin-mobile">
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">JokowiCoffe</span>
+<button class="text-primary p-2" id="menu-close">
+<span class="material-symbols-outlined text-[32px]">close</span>
+</button>
+</div>
+<nav class="flex flex-col items-center justify-center flex-grow gap-10">
+<a class="mobile-nav-link font-headline-md text-headline-md text-primary" href="#home">Beranda</a>
+<a class="mobile-nav-link font-headline-md text-headline-md text-on-surface-variant" href="#about">Tentang Kami</a>
+<a class="mobile-nav-link font-headline-md text-headline-md text-on-surface-variant" href="#menu">Menu</a>
+<a class="mobile-nav-link font-headline-md text-headline-md text-on-surface-variant" href="#locations">Lokasi</a>
+<button class="bg-primary text-on-primary px-12 py-4 rounded-DEFAULT font-bold text-body-lg mt-8">
+                Saya akan pesan!!
+            </button>
+</nav>
+</div>
+<main>
+<!-- 1. Hero Section (Beranda) -->
+<section class="relative min-h-[90vh] flex flex-col justify-center px-margin-mobile py-20 overflow-hidden" id="home">
+<div class="max-w-xl relative z-10">
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] mb-6 block">Kualitas Tanpa Kompromi</span>
+<h1 class="font-display text-headline-lg-mobile md:text-display text-primary mb-8 leading-tight">
+                    Cita Rasa <br/>Kopi Sejati dalam <br/>Setiap 2 periode.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-md">
+                    Biji kopi pilihan yang dipanggang dengan presisi untuk menghadirkan pengalaman sensorik yang tak terlupakan.
+                </p>
+<div class="flex flex-col gap-4">
+<a class="bg-primary text-on-primary py-4 px-8 text-center font-bold text-body-md rounded-DEFAULT" href="#menu">Jelajahi Menu</a>
+<a class="border border-secondary text-secondary py-4 px-8 text-center font-bold text-body-md rounded-DEFAULT" href="#locations">Kunjungi Toko</a>
+</div>
+</div>
+<div class="mt-20 relative">
+<div class="aspect-square bg-surface-container-low rounded-DEFAULT overflow-hidden">
+<img alt="Artisan Roast Latte Art" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ug5kfrwvgz1ukJsiUMH8hLg2UprOgqq2EeEsVfaY3gC6jok88KRGsqymDrgcVhtkca3csYohtw63fDFIdVW-TfMobyIgUjBIesymGTkXDE81SnOAkoaeQRsAs0e2i02Geh4hvSA57ITtALSc5ktec9bRJcRx4dD2sissqrwvZYtFy1vL6sFt_b4jZcIHpHdPYAPVKkitCb2jQTNv44WIww7oMIieFGVMFVQk_oSi106pID2Ga3ty_oCRIcb"/>
+</div>
+</div>
+</section>
+<!-- 2. Philosophy Section (Tentang Kami) -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-lowest" id="about">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<img alt="Interior Artisan Roast" class="w-full aspect-[4/5] object-cover rounded-DEFAULT" src="https://lh3.googleusercontent.com/aida/ADBb0ujgHGzhFbOSLHaRb4wdpR2u986kjsYESrExgJvV0Ux985GDAbkjf4wVi7drhXsaPm502qerOlGdxP3TrFNCHkKKIOxJC_Ql7ILwwoz7fzITuHkxAZz_9c7vPGOnpYKIxdZHF2SrHoeIrgq-oOMIyKsFP4e257wYE14tz8OI40J-2VJ42-o9eFj8EndgorW3THeIyp70ra0Wx6OJ_U-nJOzXaAobgVMNTSpAHGMfYUyIuB0kFJanT6S3c9WG"/>
+<div class="absolute -bottom-8 -right-4 bg-primary text-on-primary p-8 hidden md:block">
+<p class="font-display text-headline-sm">Didirikan Tahun 2019</p>
+</div>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] mb-4 block">Filosofi Kami</span>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-primary mb-8">Seni dalam Kesederhanaan.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                        Di JokowiCoffe, kami percaya bahwa secangkir kopi adalah perpaduan antara sains dan seni. Kami memulai perjalanan kami dengan satu tujuan: membagikan keindahan kopi spesialti kepada dunia.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 leading-relaxed">
+                        Setiap biji yang kami gunakan berasal dari sumber yang berkelanjutan dan dipanggang secara manual di rumah sangrai kami untuk memastikan karakter aslinya tetap terjaga.
+                    </p>
+<div class="grid grid-cols-2 gap-8 border-t border-outline/10 pt-10">
+<div>
+<p class="font-headline-sm text-primary">100%</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Arabika Pilihan</p>
+</div>
+<div>
+<p class="font-headline-sm text-primary">24 Jam</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Proses Pemanggangan</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Menu Section -->
+<section class="py-section-gap px-margin-mobile max-w-container-max mx-auto" id="menu">
+<div class="text-center mb-16">
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] mb-4 block">Menu Kami</span>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-primary">Signature Collections</h2>
+</div>
+<!-- Menu Grid - Bento Style for Mobile Layout -->
+<div class="flex flex-col gap-12">
+<!-- Coffee Selection -->
+<div class="space-y-6">
+<h3 class="font-headline-sm text-primary border-b border-outline/10 pb-4">Espresso &amp; Klasik</h3>
+<div class="flex flex-col gap-6">
+<div class="flex items-end justify-between group">
+<div class="flex flex-col">
+<span class="font-bold text-body-lg text-primary">Flat White</span>
+<span class="text-label-caps text-on-surface-variant">Double ristretto, velvety milk</span>
+</div>
+<div class="dot-leader"></div>
+<span class="font-bold text-primary">38k</span>
+</div>
+<div class="flex items-end justify-between group">
+<div class="flex flex-col">
+<span class="font-bold text-body-lg text-primary">Long Black</span>
+<span class="text-label-caps text-on-surface-variant">House blend, hot water</span>
+</div>
+<div class="dot-leader"></div>
+<span class="font-bold text-primary">32k</span>
+</div>
+<div class="flex items-end justify-between group">
+<div class="flex flex-col">
+<span class="font-bold text-body-lg text-primary">Spanish Latte</span>
+<span class="text-label-caps text-on-surface-variant">Condensed milk, textured milk</span>
+</div>
+<div class="dot-leader"></div>
+<span class="font-bold text-primary">45k</span>
+</div>
+</div>
+</div>
+<!-- Slow Bar -->
+<div class="space-y-6">
+<h3 class="font-headline-sm text-primary border-b border-outline/10 pb-4">Manual Brew</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-6 bg-surface-container-low rounded-DEFAULT border border-outline/5">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-primary">V60 Pour Over</span>
+<span class="font-bold text-primary">50k</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Kopi pilihan musiman dengan teknik seduh presisi untuk profil rasa yang jernih.</p>
+<div class="mt-4 flex gap-2">
+<span class="px-3 py-1 bg-primary text-on-primary text-xs font-bold rounded-full">Ethiopia</span>
+<span class="px-3 py-1 bg-outline/10 text-on-surface text-xs font-bold rounded-full">Light Roast</span>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low rounded-DEFAULT border border-outline/5">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-primary">Japanese Cold Drip</span>
+<span class="font-bold text-primary">48k</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Penyeduhan lambat selama 12 jam untuk ekstraksi kafein yang halus dan menyegarkan.</p>
+<div class="mt-4 flex gap-2">
+<span class="px-3 py-1 bg-primary text-on-primary text-xs font-bold rounded-full">Colombia</span>
+<span class="px-3 py-1 bg-outline/10 text-on-surface text-xs font-bold rounded-full">Medium Roast</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-center">
+<button class="bg-primary text-on-primary py-4 px-10 font-bold text-body-md rounded-DEFAULT active:scale-95 transition-all">Unduh Menu Lengkap (PDF)</button>
+</div>
+</section>
+<!-- 4. Locations Section -->
+<section class="py-section-gap px-margin-mobile bg-surface-container-low overflow-hidden" id="locations">
+<div class="max-w-container-max mx-auto">
+<div class="mb-16">
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] mb-4 block">Kunjungi Kami</span>
+<h2 class="font-headline-lg-mobile md:text-headline-lg text-primary">Ruang &amp; Lokasi</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+<div class="md:col-span-5 space-y-12">
+<div class="space-y-4">
+<h3 class="font-headline-sm text-primary">Pusat Kota (Headquarters)</h3>
+<p class="text-body-md text-on-surface-variant">Jl.Tembok Ratapan solo <br/> solo,12190</p>
+<div class="flex flex-col gap-2 pt-4">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<span>Sen - Jum: 08:00 - 21:00</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<span>Sab - Min: 07:00 - 22:00</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-2 text-primary font-bold mt-4 border-b-2 border-primary pb-1" href="#">
+                                Petunjuk Arah <span class="material-symbols-outlined">arrow_outward</span>
+</a>
+</div>
+<div class="space-y-4 border-t border-outline/10 pt-12">
+<h3 class="font-headline-sm text-primary">Kontak</h3>
+<p class="text-body-md text-on-surface-variant">Untuk reservasi atau acara khusus:</p>
+<a class="block text-body-lg font-bold text-primary" href="tel:+62215551234">+62 21 555 1234</a>
+<a class="block text-body-lg font-bold text-primary" href="mailto:hello@artisanroast.com">hello@Jokowicoffe.com</a>
+</div>
+</div>
+<div class="md:col-span-7 h-[400px] md:h-full min-h-[400px]">
+<img alt="Artisan Roast Store Front" class="w-full h-full object-cover rounded-DEFAULT shadow-lg" data-alt="A minimalist architectural photograph of a coffee shop storefront with clean white facade and large windows under soft afternoon sunlight. The design embodies a high-end, professional artisanal coffee brand with solid brown accents and a clear, serene mood. The image highlights premium craftsmanship and a minimalist aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ujdwOntlzwnihs3UVp2_FwgTBQL_CxMJcDbg6XXT26v8UoJ9qn3kYFVx-9o53U_uzmsllMKrBzohxjFC8eeZxUZZv0K6YzMu1zS0NglVQABO6G2ayWwoH3RC0Dl51oC6cCvHYSx_sX4rOoxSrAP_bBpMn7giA7eOICV-3zJ4NSTvKWhTIoYBh2lgySaKZyeiwntzriVDjxhxvYzXwUnIFuTxQqG7QW6VTt9e4lfC1r1GTg6pbwhkGAw4xs"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="py-16 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base bg-surface-container-low dark:bg-surface-container-low">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-sm text-headline-sm text-primary">Jokowicoffe</span>
+<span class="text-on-surface-variant font-body-md text-body-md">© 2024 JokowiCoffe. All rights reserved.</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-8 mt-8 md:mt-0">
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-primary transition-colors" href="#">Careers</a>
+</nav>
+<div class="flex gap-6 mt-8 md:mt-0">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</footer>
+<script>
+        // Mobile Menu Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('translate-x-full');
+            if (isHidden) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Sticky Nav Color Change on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+
+        const sections = document.querySelectorAll('section');
+        const desktopLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            desktopLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+                    link.classList.remove('text-on-surface-variant');
+                }
+            });
+        });
+    </script>
+</body></html>
